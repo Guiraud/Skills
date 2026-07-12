@@ -1,0 +1,345 @@
+#!/bin/sh
+
+# shellcheck disable=SC1112
+
+set -u
+
+PROGRAM=${0##*/}
+PROJECT_DIR=
+INSTALL=0
+exec 3<&0
+REPOSITORY=${SKILLS_MANAGER_REPOSITORY:-Guiraud/Skills}
+ARCHIVE_URL=${SKILLS_MANAGER_ARCHIVE_URL:-https://github.com/$REPOSITORY/archive/refs/heads/main.tar.gz}
+AGENTS_URL=${SKILLS_MANAGER_AGENTS_URL:-https://raw.githubusercontent.com/$REPOSITORY/main/agents.conf}
+TMP_ROOT=
+
+# shellcheck disable=SC2329
+cleanup() {
+  [ -z "$TMP_ROOT" ] || rm -rf "$TMP_ROOT"
+}
+
+trap cleanup EXIT HUP INT TERM
+
+usage() {
+  cat <<EOF
+Usage: $PROGRAM -d DOSSIER [--install]
+
+Vérifie les skills installés dans un projet et dans les emplacements personnels.
+
+Options :
+  -d, --dir DOSSIER  Répertoire du projet à analyser (obligatoire)
+  -i, --install      Sélectionner et installer des skills
+  -h, --help         Afficher cette aide
+EOF
+}
+
+die_usage() {
+  printf '%s: %s\n' "$PROGRAM" "$1" >&2
+  printf "Essayez '%s --help'.\n" "$PROGRAM" >&2
+  exit 2
+}
+
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    -d|--dir)
+      [ "$#" -ge 2 ] || die_usage "$1 attend un dossier"
+      PROJECT_DIR=$2
+      shift 2
+      ;;
+    -i|--install)
+      INSTALL=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --)
+      shift
+      [ "$#" -eq 0 ] || die_usage "Arguments inattendus : $*"
+      ;;
+    -*)
+      die_usage "Option inconnue : $1"
+      ;;
+    *)
+      die_usage "Argument inattendu : $1"
+      ;;
+  esac
+done
+
+[ -n "$PROJECT_DIR" ] || die_usage '--dir est obligatoire (utilisez --dir . pour le dossier courant)'
+[ -d "$PROJECT_DIR" ] || die_usage "Le dossier '$PROJECT_DIR' n’existe pas"
+
+PROJECT_DIR=$(CDPATH='' cd -- "$PROJECT_DIR" && pwd -P) || exit 2
+
+command -v curl >/dev/null 2>&1 || { printf '%s: curl est requis\n' "$PROGRAM" >&2; exit 1; }
+command -v tar >/dev/null 2>&1 || { printf '%s: tar est requis\n' "$PROGRAM" >&2; exit 1; }
+
+TMP_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/skills-manager.XXXXXX") || exit 1
+AGENTS_FILE=$TMP_ROOT/agents.conf
+ARCHIVE_FILE=$TMP_ROOT/skills.tar.gz
+REPOSITORY_DIR=$TMP_ROOT/repository
+
+fallback_agents() {
+  cat <<'EOF'
+agents-standard	Standard multi-agent (.agents)	.agents/skills	.agents/skills	https://agentskills.io/
+claude-code	Claude Code	.claude/skills	.claude/skills	https://docs.anthropic.com/en/docs/claude-code/skills
+codex	OpenAI Codex	.agents/skills	.agents/skills	https://learn.chatgpt.com/docs/customization/overview#skills
+gemini	Gemini CLI	.gemini/skills	.gemini/skills	https://geminicli.com/docs/cli/using-agent-skills/
+cursor	Cursor	.cursor/skills	.cursor/skills	https://forum.cursor.com/t/cursor-2-4-skills/149402
+opencode	OpenCode	.opencode/skills	.config/opencode/skills	https://opencode.ai/docs/skills
+pi	Pi	.pi/skills	.pi/agent/skills	https://pi.dev/docs/latest/skills
+EOF
+}
+
+if ! curl -fsSL "$AGENTS_URL" -o "$AGENTS_FILE"; then
+  printf '%s: avertissement : agents.conf indisponible, utilisation du registre embarqué\n' "$PROGRAM" >&2
+  fallback_agents >"$AGENTS_FILE"
+fi
+
+TAB=$(printf '\t')
+if ! awk -F "$TAB" 'BEGIN { ok=1 } /^#/ || NF==0 { next } NF!=5 { ok=0 } END { exit !ok }' "$AGENTS_FILE"; then
+  printf '%s: agents.conf est invalide\n' "$PROGRAM" >&2
+  exit 1
+fi
+
+if ! curl -fsSL "$ARCHIVE_URL" -o "$ARCHIVE_FILE"; then
+  printf '%s: impossible de télécharger les skills depuis %s\n' "$PROGRAM" "$ARCHIVE_URL" >&2
+  exit 1
+fi
+mkdir -p "$REPOSITORY_DIR"
+if ! tar -xzf "$ARCHIVE_FILE" -C "$REPOSITORY_DIR" --strip-components=1; then
+  printf '%s: archive de skills invalide\n' "$PROGRAM" >&2
+  exit 1
+fi
+
+warn_fzf() {
+  cat >&2 <<'EOF'
+skills-manager: fzf est absent ; utilisation du menu numéroté de secours.
+Installez-le avec l’une de ces commandes :
+  macOS (Homebrew) : brew install fzf
+  Debian/Ubuntu    : sudo apt install fzf
+  Fedora           : sudo dnf install fzf
+  Arch Linux       : sudo pacman -S fzf
+EOF
+}
+
+canonical_location() {
+  location=$1
+  if [ -d "$location" ]; then
+    (CDPATH='' cd -- "$location" && pwd -P)
+    return
+  fi
+  parent=${location%/*}
+  leaf=${location##*/}
+  if [ "$parent" != "$location" ] && [ -d "$parent" ]; then
+    canonical_parent=$(CDPATH='' cd -- "$parent" && pwd -P) || return 1
+    printf '%s/%s\n' "$canonical_parent" "$leaf"
+  else
+    printf '%s\n' "$location"
+  fi
+}
+
+numbered_select() {
+  title=$1
+  choices=$2
+  default_first=$3
+  destination=$4
+  : >"$destination"
+  printf '\n%s\n' "$title" >&2
+  awk -F "$TAB" '{ printf "  %d) %s\n", NR, $2 }' "$choices" >&2
+  if [ "$default_first" -eq 1 ]; then
+    printf 'Choix multiples séparés par des virgules [1] : ' >&2
+  else
+    printf 'Choix multiples séparés par des virgules : ' >&2
+  fi
+  IFS= read -r answer <&3 || answer=
+  if [ -z "$answer" ]; then
+    [ "$default_first" -eq 1 ] || return 0
+    answer=1
+  fi
+  [ "$answer" != a ] && [ "$answer" != A ] || answer=$(awk '{ printf "%s%s", sep, NR; sep="," }' "$choices")
+  numbers=$(printf '%s' "$answer" | tr ',' ' ')
+  for number in $numbers; do
+    case $number in *[!0-9]*|'') continue ;; esac
+    sed -n "${number}p" "$choices" >>"$destination"
+  done
+}
+
+select_items() {
+  title=$1
+  choices=$2
+  default_first=$3
+  destination=$4
+  if [ "${SKILLS_MANAGER_NO_FZF:-0}" != 1 ] && command -v fzf >/dev/null 2>&1; then
+    bind=
+    [ "$default_first" -eq 0 ] || bind="--bind=start:first+select"
+    # shellcheck disable=SC2086
+    fzf --multi --delimiter="$TAB" --with-nth=2.. --prompt="$title > " $bind <"$choices" >"$destination" || :
+  else
+    warn_fzf
+    numbered_select "$title" "$choices" "$default_first" "$destination"
+  fi
+}
+
+install_skill_to() {
+  skill_name=$1
+  destination_root=$2
+  source_dir=$REPOSITORY_DIR/$skill_name
+  target_dir=$destination_root/$skill_name
+  mkdir -p "$destination_root" || return 1
+  new_dir=$destination_root/.skills-manager-new-$$-$skill_name
+  backup_dir=$destination_root/.skills-manager-backup-$$-$skill_name
+  rm -rf "$new_dir" "$backup_dir"
+  cp -R "$source_dir" "$new_dir" || return 1
+  if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then
+    mv "$target_dir" "$backup_dir" || { rm -rf "$new_dir"; return 1; }
+  fi
+  if mv "$new_dir" "$target_dir"; then
+    rm -rf "$backup_dir"
+  else
+    rm -rf "$new_dir"
+    [ ! -e "$backup_dir" ] || mv "$backup_dir" "$target_dir"
+    return 1
+  fi
+  printf 'Installation de %s dans %s\n' "$skill_name" "$destination_root"
+}
+
+install_selected_skills() {
+  skill_choices=$TMP_ROOT/skill-choices
+  agent_choices=$TMP_ROOT/agent-choices
+  selected_skills=$TMP_ROOT/selected-skills
+  selected_agents=$TMP_ROOT/selected-agents
+  : >"$skill_choices"
+  : >"$agent_choices"
+
+  for skill_file in "$REPOSITORY_DIR"/*/SKILL.md; do
+    [ -f "$skill_file" ] || continue
+    skill_dir=${skill_file%/SKILL.md}
+    skill_name=${skill_dir##*/}
+    printf '%s\t%s\n' "$skill_name" "$skill_name" >>"$skill_choices"
+  done
+  while IFS="$TAB" read -r agent_id agent_label project_path home_path _proof_url; do
+    case $agent_id in ''|'#'*) continue ;; esac
+    printf '%s\t%s\t%s\t%s\n' "$agent_id" "$agent_label" "$project_path" "$home_path" >>"$agent_choices"
+  done <"$AGENTS_FILE"
+
+  select_items 'Skills à installer' "$skill_choices" 0 "$selected_skills"
+  if [ ! -s "$selected_skills" ]; then
+    printf 'Aucun skill sélectionné.\n' >&2
+    return 0
+  fi
+  select_items 'Agents cibles' "$agent_choices" 1 "$selected_agents"
+  if [ ! -s "$selected_agents" ]; then
+    printf 'Aucun agent sélectionné.\n' >&2
+    return 0
+  fi
+
+  installed_paths=$TMP_ROOT/installed-project-paths
+  : >"$installed_paths"
+  while IFS="$TAB" read -r skill_name _skill_label; do
+    while IFS="$TAB" read -r agent_id agent_label project_path home_path; do
+      destination=$PROJECT_DIR/$project_path
+      canonical=$(canonical_location "$destination") || canonical=$destination
+      key=$skill_name:$canonical
+      if grep -F -x -- "$key" "$installed_paths" >/dev/null 2>&1; then continue; fi
+      printf '%s\n' "$key" >>"$installed_paths"
+      install_skill_to "$skill_name" "$destination" || return 1
+    done <"$selected_agents"
+  done <"$selected_skills"
+
+  while IFS="$TAB" read -r skill_name _skill_label; do
+    globally_installed=0
+    while IFS="$TAB" read -r agent_id agent_label project_path home_path _proof_url; do
+      case $agent_id in ''|'#'*) continue ;; esac
+      if [ -d "$HOME/$home_path/$skill_name" ]; then globally_installed=1; break; fi
+    done <"$AGENTS_FILE"
+    [ "$globally_installed" -eq 0 ] || continue
+    printf "Le skill %s n’est pas installé dans \$HOME. L’installer aussi ? [o/N] " "$skill_name" >&2
+    IFS= read -r answer <&3 || answer=
+    case $answer in o|O|oui|OUI|y|Y|yes|YES) ;; *) continue ;; esac
+    installed_home_paths=$TMP_ROOT/installed-home-paths-$skill_name
+    : >"$installed_home_paths"
+    while IFS="$TAB" read -r agent_id agent_label project_path home_path; do
+      destination=$HOME/$home_path
+      canonical=$(canonical_location "$destination") || canonical=$destination
+      if grep -F -x -- "$canonical" "$installed_home_paths" >/dev/null 2>&1; then continue; fi
+      printf '%s\n' "$canonical" >>"$installed_home_paths"
+      install_skill_to "$skill_name" "$destination" || return 1
+    done <"$selected_agents"
+  done <"$selected_skills"
+}
+
+if [ "$INSTALL" -eq 1 ]; then
+  install_selected_skills || { printf '%s: échec de l’installation\n' "$PROGRAM" >&2; exit 1; }
+fi
+
+printf 'Projet : %s\n' "$PROJECT_DIR"
+printf 'Agents pris en charge :\n'
+while IFS="$TAB" read -r agent_id agent_label project_path home_path _proof_url; do
+  case $agent_id in ''|'#'*) continue ;; esac
+  printf '  - %s\n' "$agent_label"
+done <"$AGENTS_FILE"
+
+SEEN_PATHS=
+
+path_seen() {
+  candidate=$1
+  printf '%s\n' "$SEEN_PATHS" | grep -F -x -- "$candidate" >/dev/null 2>&1
+}
+
+remember_path() {
+  if [ -z "$SEEN_PATHS" ]; then
+    SEEN_PATHS=$1
+  else
+    SEEN_PATHS="$SEEN_PATHS
+$1"
+  fi
+}
+
+audit_location() {
+  scope=$1
+  label=$2
+  location=$3
+  canonical=$(canonical_location "$location") || canonical=$location
+
+  if path_seen "$canonical"; then
+    printf '\n[%s] %s : %s (déjà analysé)\n' "$scope" "$label" "$location"
+    return
+  fi
+  remember_path "$canonical"
+
+  printf '\n[%s] %s : %s\n' "$scope" "$label" "$location"
+  for remote_skill_file in "$REPOSITORY_DIR"/*/SKILL.md; do
+    [ -f "$remote_skill_file" ] || continue
+    remote_skill_dir=${remote_skill_file%/SKILL.md}
+    skill_name=${remote_skill_dir##*/}
+    local_skill_dir=$location/$skill_name
+    if [ ! -d "$local_skill_dir" ]; then
+      printf '  [absent] %s\n' "$skill_name"
+    elif diff -qr "$remote_skill_dir" "$local_skill_dir" >/dev/null 2>&1; then
+      printf '  [à jour] %s\n' "$skill_name"
+    else
+      printf '  [modifié] %s\n' "$skill_name"
+    fi
+  done
+
+  [ -d "$location" ] || return
+  for local_skill_file in "$location"/*/SKILL.md; do
+    [ -f "$local_skill_file" ] || continue
+    local_skill_dir=${local_skill_file%/SKILL.md}
+    skill_name=${local_skill_dir##*/}
+    if [ ! -d "$REPOSITORY_DIR/$skill_name" ]; then
+      printf '  [externe / non géré] %s\n' "$skill_name"
+    fi
+  done
+  return 0
+}
+
+while IFS="$TAB" read -r agent_id agent_label project_path home_path _proof_url; do
+  case $agent_id in ''|'#'*) continue ;; esac
+  audit_location projet "$agent_label" "$PROJECT_DIR/$project_path"
+  audit_location personnel "$agent_label" "$HOME/$home_path"
+done <"$AGENTS_FILE"
+
+exit 0

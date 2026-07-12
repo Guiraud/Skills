@@ -13,6 +13,94 @@ Collection de skills réutilisables pour assistants de codage et agents IA compa
 
 Chaque dossier contient un `SKILL.md`. Les scripts et références nécessaires au fonctionnement du skill restent dans le même dossier : copiez donc toujours le dossier complet.
 
+## Gestion automatique avec `skills-manager`
+
+`skills-manager` vérifie les skills installés dans un projet et dans les emplacements personnels sous `$HOME`. Il compare les dossiers complets avec la branche `main` de ce dépôt et peut installer ou mettre à jour les skills de cette collection.
+
+### Installer la commande
+
+Sous Linux ou macOS :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Guiraud/Skills/main/install.sh | sh
+```
+
+L’installateur place la commande dans `~/.local/bin/skills-manager`. S’il manque au `PATH`, l’installateur affiche la ligne à ajouter à la configuration du shell.
+
+### Vérifier un projet
+
+Le dossier est toujours obligatoire. Utilisez `.` pour le dossier courant :
+
+```bash
+skills-manager --dir .
+skills-manager -d /chemin/vers/un-projet
+```
+
+Pour chaque emplacement projet et personnel connu, le résultat distingue :
+
+- `à jour` : le dossier local est identique à GitHub ;
+- `modifié` : un fichier diffère, manque ou existe seulement localement ;
+- `absent` : le skill de cette collection n’est pas installé ;
+- `externe / non géré` : le skill local n’existe pas dans `Guiraud/Skills` et ne sera jamais modifié.
+
+Les liens symboliques sont suivis et les emplacements qui pointent vers le même dossier ne sont analysés qu’une fois.
+
+### Installer ou mettre à jour des skills
+
+```bash
+skills-manager --dir . --install
+skills-manager -d /chemin/vers/un-projet -i
+```
+
+Le mode installation :
+
+1. propose les skills de `Guiraud/Skills` ;
+2. propose les agents cibles, avec `.agents/skills/` présélectionné ;
+3. installe dans le projet indiqué par `--dir` ;
+4. remplace intégralement une version locale différente par la version GitHub ;
+5. propose aussi une installation personnelle si le skill est absent de `$HOME`.
+
+`fzf` fournit la sélection multiple lorsqu’il est disponible. Sans `fzf`, la commande affiche les instructions d’installation adaptées puis utilise automatiquement un menu numéroté de secours.
+
+```bash
+# macOS
+brew install fzf
+
+# Debian ou Ubuntu
+sudo apt install fzf
+
+# Fedora
+sudo dnf install fzf
+
+# Arch Linux
+sudo pacman -S fzf
+```
+
+### Agents pris en charge
+
+Le registre public [`agents.conf`](./agents.conf) contient uniquement des agents pour lesquels un emplacement natif de skills a été vérifié dans une documentation publique :
+
+- standard multi-agent `.agents/skills` ;
+- Claude Code, OpenAI Codex et GitHub Copilot ;
+- Gemini CLI, Cursor et Amp ;
+- Cline, Kilo Code et Kiro ;
+- OpenCode, Factory Droid et Google Antigravity ;
+- Kimi Code CLI, Qwen Code et Pi.
+
+Le registre est téléchargé à chaque exécution afin de permettre l’ajout de nouveaux agents sans réinstaller la commande. Si le réseau est indisponible, `skills-manager` utilise un registre minimal embarqué. Le téléchargement des skills reste toutefois nécessaire pour comparer ou installer leur version actuelle.
+
+### Dépendances
+
+- shell compatible POSIX ;
+- `curl`, `tar`, `diff`, `find`, `awk` et les utilitaires Unix usuels ;
+- `fzf` facultatif.
+
+Afficher l’aide :
+
+```bash
+skills-manager --help
+```
+
 ## Installation rapide
 
 ### 1. Cloner la collection
