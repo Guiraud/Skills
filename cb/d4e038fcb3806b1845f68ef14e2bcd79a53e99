@@ -1,0 +1,47 @@
+install.sh
+  s_a71a9115497ba6::t_fca997d1e7b4fe 1-45
+README.md
+  s_a71a9115497ba6::t_dd18c126a86b8a 16-103
+tests/test-skills-manager.sh
+  s_a71a9115497ba6::t_d507833af30a5a 116
+  s_a71a9115497ba6::t_49224ab9277ee8 85-87,90-107
+  s_a71a9115497ba6::t_f5ffffef475df6 68,167-185
+  s_a71a9115497ba6::t_a23deed190651d 50
+  s_a71a9115497ba6::t_a76c924b7a9b7b 166
+  s_a71a9115497ba6::t_61e1d0446797aa 3-4,7,165
+  s_a71a9115497ba6::t_ad192ba3d490f0 1-2,5-6,8-28,38-49,51-54,65-67,69-84,186-192
+  s_a71a9115497ba6::t_34335b56fc1923 29-37,129-164
+  s_a71a9115497ba6::t_3f68052d524f80 55-64,88-89,108-115,117-128
+bin/skills-manager
+  s_a71a9115497ba6::t_61e1d0446797aa 3-4,16,73,130,136,240,279
+  s_a71a9115497ba6::t_1b8c8792911171 11-15,17-19,21-22,75-97,99-115,277-278,280-282
+  s_a71a9115497ba6::t_2198e31f8dd435 253
+  s_a71a9115497ba6::t_4c28bbdb3b2cf4 116-126,143-155,157-221,223-239,241-250,252,254-258,260-276
+  s_a71a9115497ba6::t_87437e7d44c971 336,344-345
+  s_a71a9115497ba6::t_b6e28ae66a7965 222
+  s_a71a9115497ba6::t_68113ebb73b6e1 1-2,5-9,20,23-72,74,98
+  s_a71a9115497ba6::t_a84870fdea793e 251,339
+  s_a71a9115497ba6::t_5256f032cc8f20 283-335,337-338,340-343
+  s_a71a9115497ba6::t_4bde0eaf6ee9b5 10,156,259
+  s_a71a9115497ba6::t_f2bc9d5829312b 127-129,131-135,137-142
+docs/plans/2026-07-12-skills-manager.md
+  s_a71a9115497ba6::t_9412b078810cde 1-83
+agents.conf
+  s_a71a9115497ba6::t_1b8c8792911171 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "cbd4e038fcb3806b1845f68ef14e2bcd79a53e99",
+  "prompts": {},
+  "sessions": {
+    "s_a71a9115497ba6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f5607-86ab-71e2-86e2-71d4aae19c35",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
