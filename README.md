@@ -10,6 +10,7 @@ Collection de skills réutilisables pour assistants de codage et agents IA compa
 | [Typographie française](./typographie-francaise/SKILL.md) | Produire et corriger des textes selon les conventions typographiques françaises. |
 | [Bissection progressive](./bissection-progressive/SKILL.md) | Générer des paliers équilibrés ou isoler une régression par recherche dichotomique. |
 | [Juriste publication internet](./juriste-publication-internet/SKILL.md) | Auditer les risques juridiques de publications numériques françaises avec vérification de sources. |
+| [ADHD Executive Workflow](./adhd-executive-workflow/SKILL.md) | Réduire la friction de démarrage, reprise et clôture entre assistants IA via `.ai/handoff.md`. |
 
 Chaque dossier contient un `SKILL.md`. Les scripts et références nécessaires au fonctionnement du skill restent dans le même dossier : copiez donc toujours le dossier complet.
 
@@ -124,7 +125,7 @@ Pour installer tous les skills :
 
 ```bash
 mkdir -p .agents/skills
-cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet} .agents/skills/
+cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow} .agents/skills/
 ```
 
 Sous PowerShell :
@@ -308,6 +309,9 @@ mon-projet/
         └── juriste-publication-internet/
             ├── SKILL.md
             └── prompt-source.md
+        └── adhd-executive-workflow/
+            ├── SKILL.md
+            └── examples/handoff-template.md
 ```
 
 Pour Cursor ou Claude Code, qui utilisent leurs propres emplacements, vous pouvez conserver une copie dédiée ou créer un lien symbolique vers `.agents/skills/`.
