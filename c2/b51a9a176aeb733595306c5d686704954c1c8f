@@ -1,0 +1,32 @@
+README.md
+  s_df9736b171bacf::t_83b2fd76c1621a 312-314
+  s_df9736b171bacf::t_047e125e3f1f5b 13
+  s_df9736b171bacf::t_249d801caba467 128
+scripts/create-adhd-executive-workflow-skill.sh
+  s_df9736b171bacf::t_c4012792fcbe94 8-12
+  s_df9736b171bacf::t_58a846b5a4600c 5-7
+  s_df9736b171bacf::t_30ca55a0863794 13-15
+  s_df9736b171bacf::t_f56823bcb0c51a 1-4,16-283
+adhd-executive-workflow/README.md
+  s_df9736b171bacf::t_95b3949231a796 1-19
+adhd-executive-workflow/SKILL.md
+  s_df9736b171bacf::t_f5f4cbb61ccd90 1-193
+adhd-executive-workflow/examples/handoff-template.md
+  s_df9736b171bacf::t_21d3204a5c474d 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.7.1",
+  "base_commit_sha": "c2b51a9a176aeb733595306c5d686704954c1c8f",
+  "prompts": {},
+  "sessions": {
+    "s_df9736b171bacf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3fa8290c-f44c-406d-a4ad-7380144521d3",
+        "model": "default"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
