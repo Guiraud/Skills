@@ -1,0 +1,29 @@
+README.md
+  s_c22f3e324eb87c::t_8c6c7fe3031f52 14,149
+cout-usage-site/SKILL.md
+  s_bcb159ede1ec64::t_2378ad6b2dd0ec 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.7.1",
+  "base_commit_sha": "cb11a267eb3c1c1f4007a1181996269ec5f8019f",
+  "prompts": {},
+  "sessions": {
+    "s_bcb159ede1ec64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec383ad0-33aa-4cb6-9780-250a4f2d5caa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    },
+    "s_c22f3e324eb87c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ded8866-1c2e-4826-a0d6-e819e7ba09cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
