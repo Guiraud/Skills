@@ -12,6 +12,26 @@ Collection de skills réutilisables pour assistants de codage et agents IA compa
 | [Juriste publication internet](./juriste-publication-internet/SKILL.md) | Auditer les risques juridiques de publications numériques françaises avec vérification de sources. |
 | [ADHD Executive Workflow](./adhd-executive-workflow/SKILL.md) | Réduire la friction de démarrage, reprise et clôture entre assistants IA via `.ai/handoff.md`. |
 
+### Skills tiers importés
+
+Copiés sans modification de contenu depuis leurs dépôts d’origine ; chaque dossier contient un `UPSTREAM.md` (dépôt, commit, licence) et le fichier de licence d’origine.
+
+| Skill | Source | Licence | Usage |
+|---|---|---|---|
+| [RGAA Dev](./rgaa-dev/SKILL.md) | [Isalafont/claude-skill-rgaa-dev](https://github.com/Isalafont/claude-skill-rgaa-dev) | Licence Ouverte 2.0 | Implémenter l’accessibilité (RGAA 4.1.2, WCAG 2.2 AA, WAI-ARIA 1.2), exemples Rails et DSFR. |
+| [RGAA Audit](./rgaa-audit/SKILL.md) | [Isalafont/claude-skill-rgaa-dev](https://github.com/Isalafont/claude-skill-rgaa-dev) | Licence Ouverte 2.0 | Rapport de conformité RGAA par analyse statique (renommé depuis `audit` ; nécessite `rgaa-dev`). |
+| [Albert API](./albert-api/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Utiliser l’API d’IA générative interministérielle Albert. |
+| [Guides ANSSI](./anssi-guides/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Trouver et citer les guides de l’ANSSI. |
+| [APIs data.gouv.fr](./datagouv-apis/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Interroger le catalogue, les fichiers tabulaires et les métriques de data.gouv.fr. |
+| [LaSuite UI Kit](./lasuite-ui-kit/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Construire des interfaces React pour les applications LaSuite. |
+| [React DSFR](./react-dsfr/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Construire des interfaces React conformes au DSFR. |
+| [RGAA](./rgaa/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Auto-évaluation RGAA 4.1.2 assistée (HTML, React/JSX, Rails/ERB). |
+| [Sécurité développement](./securite-developpement/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Règles essentielles de sécurité DINUM/ANSSI pour applications de l’État. |
+| [Usage IA agents de l’État](./usage-ia-agents-etat/SKILL.md) | [etalab-ia/skills](https://github.com/etalab-ia/skills) | MIT | Cadre d’usage de l’IA générative pour les agents publics. |
+| [Green Claude](./green-claude/SKILL.md) | [Institut-du-Numerique-Responsable/green-claude](https://github.com/Institut-du-Numerique-Responsable/green-claude) | Apache-2.0 et CC-BY-4.0 | Écoconception et sobriété du code (RGESN, GR491). |
+
+Les skills d’`etalab-ia/skills` se référencent entre eux (`../anssi-guides/`, `../securite-developpement/`) : installez-les ensemble. Les hooks et l’installateur de `green-claude` et `claude-skill-rgaa-dev` ne sont pas inclus ; seul le dossier du skill l’est.
+
 Chaque dossier contient un `SKILL.md`. Les scripts et références nécessaires au fonctionnement du skill restent dans le même dossier : copiez donc toujours le dossier complet.
 
 ## Gestion automatique avec `skills-manager`
@@ -125,7 +145,7 @@ Pour installer tous les skills :
 
 ```bash
 mkdir -p .agents/skills
-cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow} .agents/skills/
+cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
 ```
 
 Sous PowerShell :
