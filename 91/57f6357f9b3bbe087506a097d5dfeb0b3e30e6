@@ -1,0 +1,335 @@
+anssi-guides/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-55
+rgaa/scripts/test-check-form-names.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-199
+securite-developpement/references/findings-schema.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-125
+react-dsfr/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+albert-api/openapi.snapshot.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-356
+rgaa/references/classement/criteres-12-13.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-39
+green-claude/rules/langages/svelte.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-65
+green-claude/scripts/detect-insecure-links.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-27
+green-claude/rules/langages/nim.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-89
+albert-api/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/rules/ecoconception.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-2814
+rgaa/scripts/test-check-classement.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-167
+green-claude/rules/langages/javascript.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-228
+rgaa/references/criteres-formulaires.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-261
+rgaa/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+rgaa-dev/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-79
+rgaa/scripts/check-dsfr-classes.py
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-197
+green-claude/scripts/detect-polling-loop.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-44
+rgaa-dev/rgaa-themes.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-475
+rgaa-dev/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-210
+datagouv-apis/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-332
+react-dsfr/references/setup.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-363
+rgaa-dev/fallbacks.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-174
+securite-developpement/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+rgaa-audit/references/images-cadres-couleurs.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-147
+green-claude/scripts/inspect-image.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-46
+green-claude/scripts/audit-common.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-26
+rgaa-dev/rails-patterns.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-838
+securite-developpement/references/modules/cms.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-65
+green-claude/LICENSES/MIT-legacy.txt
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+rgaa/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-246
+securite-developpement/references/valeurs-anssi.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-346
+green-claude/rules/langages/go.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-173
+green-claude/scripts/detect-css-duplicates.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-63
+green-claude/scripts/detect-dead-code.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-153
+securite-developpement/references/modules/langage-c.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-109
+green-claude/LICENSE
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-27
+usage-ia-agents-etat/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+green-claude/rules/langages/php.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-173
+green-claude/rules/langages/kotlin.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-141
+lasuite-ui-kit/references/cunningham.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-303
+green-claude/rules/langages/scala.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-97
+lasuite-ui-kit/references/components.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-770
+lasuite-ui-kit/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-263
+rgaa-dev/html-structure.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-327
+usage-ia-agents-etat/references/comprendre-iag.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-37
+securite-developpement/references/rapport.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-143
+datagouv-apis/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/scripts/detect-duplicate-ids.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-41
+rgaa/references/criteres-multimedia-tableaux-liens-scripts.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-477
+green-claude/scripts/detect-nested-loops.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-43
+lasuite-ui-kit/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-55
+rgaa/references/criteres-images-cadres-couleurs.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-436
+anssi-guides/scripts/test-generate-catalogue.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-89
+react-dsfr/references/components.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-761
+rgaa-dev/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+usage-ia-agents-etat/references/outils-et-donnees.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-63
+green-claude/scripts/detect-reduced-motion.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-28
+securite-developpement/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+rgaa/scripts/officiel.py
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-215
+anssi-guides/scripts/included-english-guide-ids.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-3
+green-claude/rules/langages/shell.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-155
+green-claude/scripts/detect-broken-links.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-62
+green-claude/scripts/detect-dom-size.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-64
+green-claude/rules/langages/c.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-150
+green-claude/scripts/eco-score.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-92
+green-claude/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-312
+react-dsfr/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-294
+rgaa/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-136
+rgaa/references/corrections/criteres-formulaires.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-345
+rgaa/sources/criteres.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-4144
+securite-developpement/references/sources.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-226
+securite-developpement/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-99
+usage-ia-agents-etat/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-119
+rgaa/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+green-claude/rules/langages/sql.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-238
+anssi-guides/references/catalogue.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-170
+anssi-guides/scripts/tracked-guide-ids.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-15
+rgaa/references/impacts.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-125
+green-claude/rules/langages/angular.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-93
+green-claude/rules/langages/java.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-179
+usage-ia-agents-etat/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/rules/langages/ruby.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-159
+albert-api/bin/check_drift.py
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-132
+anssi-guides/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+rgaa/scripts/check-classement.py
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-172
+usage-ia-agents-etat/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-56
+rgaa/scripts/test-check-dsfr-classes.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-227
+green-claude/rules/langages/python.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-236
+rgaa-dev/examples-dsfr.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-943
+green-claude/rules/langages/cpp.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-145
+rgaa/references/corrections/criteres-structure-presentation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-460
+rgaa/sources/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-8
+rgaa-dev/resources.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-238
+securite-developpement/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-81
+securite-developpement/references/modules/langage-rust.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-94
+albert-api/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-352
+green-claude/rules/langages/swift.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-148
+green-claude/rules/usage.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-256
+rgaa/scripts/test-officiel.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-143
+rgaa-audit/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-79
+anssi-guides/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/scripts/test-eco-audit.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-1556
+green-claude/scripts/package-skill.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-104
+rgaa/references/classement/criteres-11.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-24
+rgaa/scripts/check-form-names.py
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-162
+rgaa/sources/glossaire.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-480
+rgaa-audit/references/multimedia-tableaux-liens-scripts.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-243
+README.md
+  s_c22f3e324eb87c::t_c06cbf1f0f3774 15-34,148
+rgaa-dev/colors.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-324
+green-claude/LICENSES/Apache-2.0.txt
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-202
+albert-api/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-72
+green-claude/scripts/eco-audit.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-551
+rgaa/references/corrections/criteres-multimedia-tableaux-liens-scripts.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-575
+rgaa-dev/checklist.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-269
+green-claude/rules/langages/zig.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-72
+datagouv-apis/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+rgaa-audit/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-7
+anssi-guides/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-38
+react-dsfr/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-52
+green-claude/rules/tokens.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-254
+green-claude/LICENSES/CC-BY-4.0.txt
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-396
+anssi-guides/scripts/generate-catalogue.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-138
+rgaa/references/corrections/criteres-images-cadres-couleurs.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-324
+datagouv-apis/README.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-54
+green-claude/rules/langages/astro.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-70
+green-claude/scripts/inspect-fonts.sh
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-134
+rgaa-audit/references/navigation-consultation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-206
+rgaa-dev/impacts.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-115
+lasuite-ui-kit/references/setup.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-220
+rgaa-dev/examples-html.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-688
+albert-api/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+rgaa/references/glossaire.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-1028
+rgaa/references/classement/criteres-8-10.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-49
+green-claude/NOTICE
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-36
+react-dsfr/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+usage-ia-agents-etat/references/5-principes-fondamentaux.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-67
+lasuite-ui-kit/UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-6
+green-claude/scripts/detect-blocking-scripts.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-26
+rgaa/references/classement/criteres-1-3.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-31
+usage-ia-agents-etat/references/fiches-pratiques.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-59
+green-claude/rules/langages/csharp.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-181
+green-claude/rules/langages/julia.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-92
+green-claude/rules/langages/vue.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-70
+rgaa/references/classement/criteres-4-7.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-48
+rgaa-audit/references/formulaires.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-115
+green-claude/scripts/detect-css-importants.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-19
+rgaa-audit/references/structure-presentation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-242
+rgaa/references/criteres-navigation-consultation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-319
+rgaa-audit/SKILL.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-204
+rgaa/references/criteres-structure-presentation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-419
+securite-developpement/references/checklist.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-250
+green-claude/rules/langages/rust.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-156
+rgaa/references/corrections/criteres-navigation-consultation.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-928
+green-claude/rules/langages/react.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-103
+green-claude/scripts/detect-implicit-globals.awk
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-79
+green-claude/rules/langages/solid.json
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-79
+lasuite-ui-kit/LICENSE-UPSTREAM.md
+  s_c22f3e324eb87c::t_d78e3be941f27e 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.7.1",
+  "base_commit_sha": "9157f6357f9b3bbe087506a097d5dfeb0b3e30e6",
+  "prompts": {},
+  "sessions": {
+    "s_c22f3e324eb87c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ded8866-1c2e-4826-a0d6-e819e7ba09cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
