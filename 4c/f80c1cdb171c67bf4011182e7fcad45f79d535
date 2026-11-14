@@ -1,0 +1,19 @@
+.gitignore
+  s_c22f3e324eb87c::t_7aa8788eed5703 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.7.1",
+  "base_commit_sha": "4cf80c1cdb171c67bf4011182e7fcad45f79d535",
+  "prompts": {},
+  "sessions": {
+    "s_c22f3e324eb87c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ded8866-1c2e-4826-a0d6-e819e7ba09cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
