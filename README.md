@@ -11,6 +11,7 @@ Collection de skills réutilisables pour assistants de codage et agents IA compa
 | [Bissection progressive](./bissection-progressive/SKILL.md) | Générer des paliers équilibrés ou isoler une régression par recherche dichotomique. |
 | [Juriste publication internet](./juriste-publication-internet/SKILL.md) | Auditer les risques juridiques de publications numériques françaises avec vérification de sources. |
 | [ADHD Executive Workflow](./adhd-executive-workflow/SKILL.md) | Réduire la friction de démarrage, reprise et clôture entre assistants IA via `.ai/handoff.md`. |
+| [Coût d’usage du site](./cout-usage-site/SKILL.md) | Estimer et représenter les coûts mensuels d’un site selon son usage moyen, à partir du pad `Prix_Stockage`. |
 
 ### Skills tiers importés
 
@@ -145,7 +146,7 @@ Pour installer tous les skills :
 
 ```bash
 mkdir -p .agents/skills
-cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
+cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,cout-usage-site,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
 ```
 
 Sous PowerShell :
