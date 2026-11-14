@@ -1,0 +1,19 @@
+typographie-francaise/SKILL.md
+  s_c22f3e324eb87c::t_189b579f7c0d65 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "development:1.7.1",
+  "base_commit_sha": "36fa1e661f6f3ffd7a2db7b7c25b91fd013d80b2",
+  "prompts": {},
+  "sessions": {
+    "s_c22f3e324eb87c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ded8866-1c2e-4826-a0d6-e819e7ba09cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guiraud <mehdi.guiraud@gmail.com>"
+    }
+  }
+}
