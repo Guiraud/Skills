@@ -1,5 +1,5 @@
 ---
-name: typographie-française
+name: typographie-francaise
 description: règle de typographie française
 ---
 
