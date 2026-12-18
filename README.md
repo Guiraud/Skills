@@ -148,7 +148,7 @@ Pour installer tous les skills :
 
 ```bash
 mkdir -p .agents/skills
-cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,cout-usage-site,ai-act-compliance-analyzer,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
+cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,cout-usage-site,ai-act-compliance-analyzer,gdpr-audit-prep,portfolio-compliance-audit,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
 ```
 
 Sous PowerShell :
@@ -373,3 +373,7 @@ Le skill juridique fournit une aide à l’analyse et ne remplace pas la consult
 ## Audit RGPD
 
 [gdpr-audit-prep](./gdpr-audit-prep/README.md) : skill tiers de Borghei, MIT + Commons Clause, avec commandes de préparation d'audit et de contrôle du registre des traitements.
+
+## Audit transversal
+
+[portfolio-compliance-audit et commande guiraud-audit](./portfolio-compliance-audit/README.md) : audits multiréférentiels en lecture seule.
