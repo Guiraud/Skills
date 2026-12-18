@@ -369,3 +369,7 @@ Après installation :
 ## Avertissement juridique
 
 Le skill juridique fournit une aide à l’analyse et ne remplace pas la consultation d’un avocat. Les textes, délais, sanctions et jurisprudences doivent être vérifiés dans des sources officielles à la date de l’analyse.
+
+## Audit RGPD
+
+[gdpr-audit-prep](./gdpr-audit-prep/README.md) : skill tiers de Borghei, MIT + Commons Clause, avec commandes de préparation d'audit et de contrôle du registre des traitements.
