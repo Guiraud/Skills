@@ -90,3 +90,19 @@ Les statuts distinguent respect démontré, écart constaté, non démontré, no
 Vérifier systématiquement la version du règlement, ses modifications, ses dates d'application et les orientations officielles pertinentes. Ne pas transmettre de documents confidentiels sans autorisation. Faire valider les conclusions déterminantes par un juriste.
 
 Les exemples ci-dessus sont des scénarios d'utilisation, non des résultats de tests exécutés ni des avis juridiques.
+
+
+## Exemples et scénarios de validation
+
+Le dossier [examples/](./examples/) contient dix cas fictifs avec prompts, résultats attendus et critères de validation. Ces scénarios servent aussi à comparer les réponses de différents agents.
+
+- [01-article-journalistique](./examples/01-article-journalistique.md)
+- [02-contribution-humaine](./examples/02-contribution-humaine.md)
+- [03-hypertrucage](./examples/03-hypertrucage.md)
+- [04-podcast](./examples/04-podcast.md)
+- [05-chatbot](./examples/05-chatbot.md)
+- [06-recrutement](./examples/06-recrutement.md)
+- [07-audit-site](./examples/07-audit-site.md)
+- [08-developpement](./examples/08-developpement.md)
+- [09-audit-contradictoire](./examples/09-audit-contradictoire.md)
+- [10-procedure-editoriale](./examples/10-procedure-editoriale.md)
