@@ -13,6 +13,8 @@ Collection de skills réutilisables pour assistants de codage et agents IA compa
 | [ADHD Executive Workflow](./adhd-executive-workflow/SKILL.md) | Réduire la friction de démarrage, reprise et clôture entre assistants IA via `.ai/handoff.md`. |
 | [Coût d’usage du site](./cout-usage-site/SKILL.md) | Estimer et représenter les coûts mensuels d’un site selon son usage moyen, à partir du pad `Prix_Stockage`. |
 
+| [AI Act Compliance Analyzer](./ai-act-compliance-analyzer/SKILL.md) | Auditer les obligations du règlement UE 2024/1689, notamment la transparence et le contrôle éditorial. |
+
 ### Skills tiers importés
 
 Copiés sans modification de contenu depuis leurs dépôts d’origine ; chaque dossier contient un `UPSTREAM.md` (dépôt, commit, licence) et le fichier de licence d’origine.
@@ -146,7 +148,7 @@ Pour installer tous les skills :
 
 ```bash
 mkdir -p .agents/skills
-cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,cout-usage-site,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
+cp -R Skills/{mertonian-coding,typographie-francaise,bissection-progressive,juriste-publication-internet,adhd-executive-workflow,cout-usage-site,ai-act-compliance-analyzer,rgaa-dev,rgaa-audit,albert-api,anssi-guides,datagouv-apis,lasuite-ui-kit,react-dsfr,rgaa,securite-developpement,usage-ia-agents-etat,green-claude} .agents/skills/
 ```
 
 Sous PowerShell :
